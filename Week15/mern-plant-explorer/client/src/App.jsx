@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import PlantCard from "./components/PlantCard.jsx";
 
-const API_URL = "http://localhost:5000/api/plants";
+const API_URL = "http://localhost:5001/api/plants";
 const initialFilters = { search: "", category: "", sunlight: "", moisture: "", sort: "name-asc" };
 
 export default function App() {
