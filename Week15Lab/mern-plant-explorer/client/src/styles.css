@@ -1,0 +1,529 @@
+/*/-- Disclaimer: Used claude to actually decompile the CSS and make it readable. Then edited the colors as fit. --/*/
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+:root {
+  /* Fonts */
+  --font-body: 'DM Sans', sans-serif;
+  --font-heading: 'Playfair Display', serif;
+
+  /* Colors */
+  --color-text: #ffffff;
+  --color-bg: #000000;
+  --color-forest: #0ea963;
+
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+select {
+  padding: 11px 12px;
+  background: #fff;
+  color: #427e4e;
+  border: 1px solid #dfe5db;
+  border-radius: 4px;
+  font-size: 11px;
+  outline-color: #718b6c;
+}
+
+.hero {
+  position: relative;
+  min-height: 435px;
+  padding: 0 max(7vw, 24px);
+  background: var(--color-forest);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  padding: 66px 0 58px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(42px, 6vw, 68px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -1.5px;
+}
+
+.hero h1 em {
+  color: #d8c28e;
+}
+
+.hero-subtitle {
+  margin: 19px 0 0;
+  font-size: 14px;
+  color: #c5d0c6;
+}
+
+.hero-stat {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-top: 40px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #b9c7bb;
+}
+
+.hero-stat strong {
+  color: #e5d4a9;
+}
+
+.hero-decoration {
+  position: absolute;
+  top: 60px;
+  right: 10%;
+  font-size: 320px;
+  line-height: 1;
+  color: #32272708;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 74px;
+  border-bottom: 1px solid #ffffff25;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.brand-mark {
+  font-size: 26px;
+  color: #d6b878;
+}
+
+.nav-label {
+  margin-left: auto;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #b7c4b8;
+}
+
+.eyebrow {
+  margin: 0 0 17px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  color: #d6bd80;
+}
+
+.eyebrow.dark {
+  margin-bottom: 9px;
+  color: #8d7950;
+}
+
+.library {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 65px 28px 80px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 27px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font: 600 35px var(--font-heading);
+  color: #263b2d;
+}
+
+.collection-note {
+  margin: 0 0 5px;
+  font-size: 12px;
+  color: #778278;
+}
+
+.filter-panel {
+  margin-bottom: 28px;
+  padding: 20px 22px 14px;
+  background: #fff;
+  border: 1px solid #e6e9df;
+  border-radius: 7px;
+  box-shadow: 0 7px 24px #253b2d08;
+}
+
+.search-row {
+  display: flex;
+  gap: 18px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 10px;
+  height: 45px;
+  padding: 0 13px;
+  border: 1px solid #dfe5db;
+  border-radius: 4px;
+  color: #72816f;
+}
+
+.search-box span {
+  font-size: 25px;
+}
+
+.search-box input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  font-size: 12px;
+  color: #29392d;
+}
+
+.sort-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  color: #788276;
+}
+
+.sort-control select {
+  min-width: 145px;
+}
+.filter-row {
+  display: flex;
+  align-items: end;
+  gap: 14px;
+  margin-top: 17px;
+}
+
+.filter-row label {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 7px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #7c887b;
+}
+
+.filter-row select {
+  width: 100%;
+}
+
+.clear-button {
+  padding: 12px 3px;
+  background: transparent;
+  border: 0;
+  font-size: 11px;
+  color: #607b60;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.clear-button:hover {
+  text-decoration: underline;
+}
+
+.results-line {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 17px;
+  padding-top: 12px;
+  border-top: 1px solid #edf0e9;
+  font-size: 10px;
+  color: #849084;
+}
+
+
+/* ==========================================================================
+   Plant Grid & Cards
+   ========================================================================== */
+
+.plant-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.plant-card {
+  background: #fff;
+  border: 1px solid #e7eae2;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.plant-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px #233b3012;
+}
+
+/* ---------- Card image ---------- */
+
+.plant-image {
+  position: relative;
+  height: 185px;
+  background: #dfe8d9;
+  overflow: hidden;
+}
+
+.plant-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category-pill {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  padding: 6px 10px;
+  background: #f8f7efed;
+  color: #425b43;
+  border-radius: 20px;
+  font-size: 9px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.plant-content {
+  padding: 17px 18px 19px;
+}
+
+.plant-content h3 {
+  margin: 0;
+  font: 600 21px var(--font-heading);
+  color: #2a3d2e;
+}
+
+.scientific {
+  margin: 5px 0 12px;
+  font: italic 12px var(--font-heading);
+  color: #879183;
+}
+
+.description {
+  min-height: 57px;
+  margin: 0 0 16px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #657267;
+}
+
+.traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #edf0e9;
+}
+
+.traits span {
+  padding: 6px 8px;
+  background: #f2f5ef;
+  border-radius: 3px;
+  font-size: 9px;
+  color: #5e715d;
+}
+
+
+/* = States (loading / empty / error) = */
+
+.loading-state,
+.empty-state {
+  padding: 55px 15px;
+  text-align: center;
+  color: #788477;
+}
+
+.loading-state p,
+.empty-state p {
+  font-size: 12px;
+}
+
+/* ---------- Spinner ---------- */
+
+.spinner {
+  width: 30px;
+  height: 30px;
+  margin: auto;
+  border: 3px solid #dce5d9;
+  border-top-color: #547456;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Empty state ---------- */
+
+.empty-state > span {
+  font-size: 35px;
+  color: #8ca187;
+}
+
+.empty-state h3 {
+  margin: 10px 0;
+  font: 600 23px var(--font-heading);
+  color: #354b38;
+}
+
+/* ---------- Error message ---------- */
+
+.error-message {
+  padding: 15px;
+  background: #fff2ef;
+  border: 1px solid #f0c9c1;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #8b4035;
+}
+
+.error-message button {
+  margin-left: 10px;
+  background: #8b4035;
+}
+
+/* ---------- Shared button style (empty + error states) ---------- */
+
+.empty-state button,
+.error-message button {
+  padding: 10px 15px;
+  background: #294333;
+  color: #fff;
+  border: 0;
+  border-radius: 3px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* = Footer = */
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 22px max(7vw, 24px);
+  border-top: 1px solid #e3e8df;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  color: #879185;
+}
+
+/* = Responsive = */
+
+/* ---------- Tablet (max 800px) ---------- */
+
+@media (max-width: 800px) {
+  .section-heading {
+    flex-direction: column;
+    align-items: start;
+    gap: 15px;
+  }
+
+  .filter-row {
+    flex-wrap: wrap;
+  }
+
+  .filter-row label {
+    min-width: 28%;
+  }
+
+  .clear-button {
+    margin-left: auto;
+  }
+
+  .plant-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Mobile (max 560px) ---------- */
+
+@media (max-width: 560px) {
+  /* Hero */
+  .hero {
+    min-height: 390px;
+  }
+
+  .hero-copy {
+    padding: 60px 0;
+  }
+
+  .hero-decoration {
+    top: 120px;
+    right: -70px;
+    font-size: 240px;
+  }
+
+  .nav-label {
+    font-size: 8px;
+  }
+
+  /* Library */
+  .library {
+    padding: 45px 17px 55px;
+  }
+
+  .collection-note {
+    line-height: 1.5;
+  }
+
+  /* Filters */
+  .search-row {
+    flex-direction: column;
+  }
+
+  .sort-control {
+    justify-content: space-between;
+  }
+
+  .filter-row label {
+    min-width: 100%;
+  }
+
+  .clear-button {
+    margin-left: 0;
+  }
+
+  /* Plant grid */
+  .plant-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .plant-image {
+    height: 210px;
+  }
+
+  /* Footer */
+  footer {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
