@@ -40,6 +40,30 @@ export default function App() {
   const clearFilters = () => setFilters(initialFilters);
   const activeCount = Object.entries(filters).filter(([key, value]) => key !== "sort" && value).length;
 
+//Favorites//
+const [favorites, setFavorites] = useState(() => {
+  try {
+    return JSON.parse(localStorage.getItem("favorites")) || [];
+  } catch {
+    return [];
+  }
+});
+const [showFavorites, setShowFavorites] = useState(false);
+
+useEffect(() => {
+  localStorage.setItem("favorites", JSON.stringify(favorites));
+}, [favorites]);
+
+function toggleFavorite(id) {
+  setFavorites(current =>
+    current.includes(id) ? current.filter(f => f !== id) : [...current, id]
+  );
+}
+
+const visiblePlants = showFavorites
+  ? plants.filter(plant => favorites.includes(plant._id))
+  : plants;
+  
   return (
     <main>
       <header className="hero">
@@ -90,14 +114,37 @@ export default function App() {
               </select>
             </label>
             <button className="clear-button" onClick={clearFilters}>Reset filters ↺</button>
+            <button className="clear-button" onClick={() => setShowFavorites(s => !s)}> {showFavorites ? "Showing favorites ♥" : `Favorites (${favorites.length}) ♡`} </button>
           </div>
-          <div className="results-line"><span>{loading ? "Searching the collection…" : `${plants.length} ${plants.length === 1 ? "plant" : "plants"} found`}</span><span>{activeCount ? `${activeCount} filter${activeCount > 1 ? "s" : ""} active` : "Showing all plants"}</span></div>
+          <div className="results-line"><span>{loading ? "Searching the collection…" : `${visiblePlants.length} ${visiblePlants.length === 1 ? "plant" : "plants"} found`}</span><span>{activeCount ? `${activeCount} filter${activeCount > 1 ? "s" : ""} active` : "Showing all plants"}</span></div>
         </section>
 
-        {error && <div className="error-message" role="alert"><strong>Unable to load plants.</strong> {error} <button onClick={() => setFilters(f => ({...f}))}>Try again</button></div>}
-        {loading ? <div className="loading-state"><div className="spinner"></div><p>Gathering the green things…</p></div> :
-          !error && plants.length === 0 ? <div className="empty-state"><span>☘</span><h3>No plants match those choices.</h3><p>Try changing a search term or clearing one of the filters.</p><button onClick={clearFilters}>Clear all filters</button></div> :
-          !error && <div className="plant-grid">{plants.map(plant => <PlantCard key={plant._id} plant={plant} />)}</div>}
+                {error && <div className="error-message" role="alert"><strong>Unable to load plants.</strong> {error} <button onClick={() => setFilters(f => ({...f}))}>Try again</button></div>}
+        {loading ? (
+          <div className="loading-state"><div className="spinner"></div><p>Gathering the green things…</p></div>
+        ) : !error && visiblePlants.length === 0 ? (
+          <div className="empty-state">
+            <span>☘</span>
+            <h3>{showFavorites ? "No favorites yet." : "No plants match those choices."}</h3>
+            <p>{showFavorites ? "Add some plants to your favorites and they'll show up here." : "Try changing a search term or clearing one of the filters."}</p>
+            <button onClick={showFavorites ? () => setShowFavorites(false) : clearFilters}>
+              {showFavorites ? "Show all plants" : "Clear all filters"}
+            </button>
+          </div>
+        ) : (
+          !error && (
+            <div className="plant-grid">
+              {visiblePlants.map(plant => (
+                <div key={plant._id}>
+                  <PlantCard plant={plant} />
+                  <button className="clear-button" onClick={() => toggleFavorite(plant._id)}>
+                    {favorites.includes(plant._id) ? "♥ Remove from Favorites" : "♡ Add to Favorites"}
+                  </button>
+                </div>
+              ))}
+            </div>
+          )
+        )}
       </section>
       <footer><span>FIELDNOTES / NATIVE PLANT LIBRARY</span><span>Made for curious growers.</span></footer>
     </main>
