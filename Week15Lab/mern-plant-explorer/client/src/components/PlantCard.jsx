@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function PlantCard({ plant }) {
   return (
     <article className="plant-card">
@@ -9,7 +11,7 @@ export default function PlantCard({ plant }) {
         <span className="category-pill">{plant.category}</span>
       </div>
       <div className="plant-content">
-        <h3>{plant.commonName}</h3>
+        <h3><Link to={`/plants/${plant._id}`}>{plant.commonName}</Link></h3>
         <p className="scientific">{plant.scientificName}</p>
         <p className="description">{plant.description}</p>
         <div className="traits">

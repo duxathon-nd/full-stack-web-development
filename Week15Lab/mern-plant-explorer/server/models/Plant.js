@@ -8,6 +8,11 @@ const plantSchema = new mongoose.Schema({
   sunlight: { type: String, required: true },
   moisture: { type: String, required: true },
   imageUrl: { type: String, default: "" },
+  longDescription: { type: String, default: "" },
+height: { type: String, default: "" },
+bloomTime: { type: String, default: "" },
+wildlifeValue: { type: String, default: "" },
+growingTips: { type: String, default: "" },
   createdAt: { type: Date, default: Date.now }
 });
 

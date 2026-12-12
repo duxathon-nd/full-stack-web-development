@@ -1,10 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
 import PlantCard from "./components/PlantCard.jsx";
+import AuthForm from "./components/AuthForm.jsx";
+import AddPlantForm from "./components/AddPlantForm.jsx";
+import { useAuth } from "./context/AuthContext.jsx";
 
 const API_URL = "http://localhost:5001/api/plants";
 const initialFilters = { search: "", category: "", sunlight: "", moisture: "", sort: "name-asc" };
 
 export default function App() {
+  const { user, logout } = useAuth();
+  const [showAuth, setShowAuth] = useState(false);
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
+
   const [filters, setFilters] = useState(initialFilters);
   const [plants, setPlants] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -34,40 +42,51 @@ export default function App() {
     };
     loadPlants();
     return () => controller.abort();
-  }, [queryString]);
+  }, [queryString, reloadKey]);
 
   const update = (key, value) => setFilters(current => ({ ...current, [key]: value }));
   const clearFilters = () => setFilters(initialFilters);
   const activeCount = Object.entries(filters).filter(([key, value]) => key !== "sort" && value).length;
 
-//Favorites//
-const [favorites, setFavorites] = useState(() => {
-  try {
-    return JSON.parse(localStorage.getItem("favorites")) || [];
-  } catch {
-    return [];
+  //Favorites//
+  const [favorites, setFavorites] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("favorites")) || [];
+    } catch {
+      return [];
+    }
+  });
+  const [showFavorites, setShowFavorites] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+  }, [favorites]);
+
+  function toggleFavorite(id) {
+    setFavorites(current =>
+      current.includes(id) ? current.filter(f => f !== id) : [...current, id]
+    );
   }
-});
-const [showFavorites, setShowFavorites] = useState(false);
 
-useEffect(() => {
-  localStorage.setItem("favorites", JSON.stringify(favorites));
-}, [favorites]);
+  const visiblePlants = showFavorites
+    ? plants.filter(plant => favorites.includes(plant._id))
+    : plants;
 
-function toggleFavorite(id) {
-  setFavorites(current =>
-    current.includes(id) ? current.filter(f => f !== id) : [...current, id]
-  );
-}
-
-const visiblePlants = showFavorites
-  ? plants.filter(plant => favorites.includes(plant._id))
-  : plants;
-  
   return (
     <main>
       <header className="hero">
-        <nav className="topbar"><span className="brand-mark">✿</span><strong>FIELDNOTES</strong><span className="nav-label">NATIVE PLANT LIBRARY</span></nav>
+        <nav className="topbar">
+          <span className="brand-mark">✿</span><strong>FIELDNOTES</strong>
+          <span className="nav-label">NATIVE PLANT LIBRARY</span>
+          {user ? (
+            <>
+              <span>Hi, {user.name}</span>
+              <button className="clear-button" onClick={logout}>Log out</button>
+            </>
+          ) : (
+            <button className="clear-button" onClick={() => setShowAuth(s => !s)}>Log in</button>
+          )}
+        </nav>
         <div className="hero-copy">
           <p className="eyebrow">GROW LOCAL · SUPPORT WILDLIFE</p>
           <h1>Find the right plant<br/><em>for your place.</em></h1>
@@ -78,6 +97,19 @@ const visiblePlants = showFavorites
       </header>
 
       <section className="library">
+        {showAuth && !user && <AuthForm onSuccess={() => setShowAuth(false)} />}
+
+        {user && (
+          <>
+            <button className="clear-button" onClick={() => setShowAddForm(s => !s)}>
+              {showAddForm ? "Close add plant form" : "+ Add plant"}
+            </button>
+            {showAddForm && (
+              <AddPlantForm onAdded={() => { setShowAddForm(false); setReloadKey(k => k + 1); }} />
+            )}
+          </>
+        )}
+
         <div className="section-heading">
           <div><p className="eyebrow dark">THE COLLECTION</p><h2>Explore the plants</h2></div>
           <p className="collection-note">A small starter collection of native favorites.</p>
@@ -119,7 +151,7 @@ const visiblePlants = showFavorites
           <div className="results-line"><span>{loading ? "Searching the collection…" : `${visiblePlants.length} ${visiblePlants.length === 1 ? "plant" : "plants"} found`}</span><span>{activeCount ? `${activeCount} filter${activeCount > 1 ? "s" : ""} active` : "Showing all plants"}</span></div>
         </section>
 
-                {error && <div className="error-message" role="alert"><strong>Unable to load plants.</strong> {error} <button onClick={() => setFilters(f => ({...f}))}>Try again</button></div>}
+        {error && <div className="error-message" role="alert"><strong>Unable to load plants.</strong> {error} <button onClick={() => setReloadKey(k => k + 1)}>Try again</button></div>}
         {loading ? (
           <div className="loading-state"><div className="spinner"></div><p>Gathering the green things…</p></div>
         ) : !error && visiblePlants.length === 0 ? (

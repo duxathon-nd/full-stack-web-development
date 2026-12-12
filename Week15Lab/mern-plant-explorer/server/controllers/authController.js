@@ -1,66 +1,26 @@
-const User = require('../models/User');
-const bycrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
+import jwt from "jsonwebtoken";
 
-const register = async (req, res) => {
-    try {
-        const { name, email, password } = req.body;
-
-        if (!name || !email || !password) {
-            return res.status(400).json({ message: 
-                'Please provide all required fields' 
-            });
-        }
-
-        const existingUser = await User.findOne({ email });
-        if (existingUser) {
-            return res.status(400).json({ message: 
-                'User already exists' 
-            });
-        }
-
-
-        const hashedPassword = await bycrypt.hash(password, 10);
-        const newUser = new User({
-            name,
-            email,
-            password: hashedPassword,
-        });
-
-        res.status(201).json({ 
-            message: 'User registered successfully',
-            user: {
-                id: newUser._id,
-                name: newUser.name,
-                email: newUser.email,
-            },
-        });
-    } catch (error) {
-        res.status(500).json({ message: 'Server error' });
-    }
+export const register = (req, res) => {
+    res.status(403).json({ message: 'Registration is closed' });
 };
 
-const login = async (req, res) => {
+export const login = (req, res) => {
     try {
         const { email, password } = req.body;
 
-        const user = await User.findOne({ email });
-
-        if (!user) {
-            return res.status(401).json({ 
-                message: 'Invalid credentials' 
-            });
+        if (!email || !password) {
+            return res.status(400).json({ message: 'Please provide both email and password' });
         }
 
-        const passwordMatch = await bycrypt.compare(password, user.password);
-        if (!passwordMatch) {
-            return res.status(401).json({ 
-                message: 'Invalid credentials' 
-            });
+        const normalizedEmail = email.toLowerCase().trim();
+
+        // In a real application, you would check the database for the user
+        if (normalizedEmail !== process.env.ADMIN_EMAIL || password !== process.env.ADMIN_PASSWORD) {
+            return res.status(401).json({ message: 'Invalid credentials' });
         }
 
         const token = jwt.sign(
-            { userId: user._id },
+            { userId: 'admin', role: 'admin' },
             process.env.JWT_SECRET,
             { expiresIn: '1h' }
         );
@@ -69,18 +29,13 @@ const login = async (req, res) => {
             message: 'Login successful',
             token,
             user: {
-                id: user._id,
-                name: user.name,
-                email: user.email,
+                id: 'admin',
+                name: 'Admin',
+                email: process.env.ADMIN_EMAIL,
             },
         });
     } catch (error) {
-        res.status(500).json({ message: 'Server error'  
-        });
+        console.error('Login error:', error);
+        res.status(500).json({ message: 'Server error' });
     }
-};
-
-module.exports = {
-    register,
-    login,
 };

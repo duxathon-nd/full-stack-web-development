@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 import Plant from "../models/Plant.js";
+import plantDetails from "./plantDetails.js";
 
 dotenv.config();
 const plants = [
@@ -17,8 +18,11 @@ const plants = [
 try {
   await mongoose.connect(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/native_plant_explorer");
   await Plant.deleteMany({});
-  await Plant.insertMany(plants.map(p => ({...p, moisture: p.moisture === " متوسط" ? "Average" : p.moisture})));
-  console.log(`Seeded ${plants.length} plants.`);
+await Plant.insertMany(plants.map(p => ({
+  ...p,
+  ...plantDetails[p.commonName],
+  moisture: p.moisture === " متوسط" ? "Average" : p.moisture
+})));  console.log(`Seeded ${plants.length} plants.`);
 } catch (error) {
   console.error(error);
   process.exitCode = 1;

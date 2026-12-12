@@ -1,5 +1,6 @@
 import express from "express";
 import Plant from "../models/Plant.js";
+import verifyJWT from "../middleware/verifyJWT.js";
 
 const router = express.Router();
 
@@ -39,6 +40,30 @@ router.get("/:id", async (req, res, next) => {
     const plant = await Plant.findById(req.params.id);
     if (!plant) return res.status(404).json({ message: "Plant not found." });
     res.json(plant);
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Admin: add a plant
+router.post("/", verifyJWT, async (req, res, next) => {
+  try {
+    const plant = await Plant.create(req.body);
+    res.status(201).json(plant);
+  } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({ message: error.message });
+    }
+    next(error);
+  }
+});
+
+// Admin: remove a plant
+router.delete("/:id", verifyJWT, async (req, res, next) => {
+  try {
+    const plant = await Plant.findByIdAndDelete(req.params.id);
+    if (!plant) return res.status(404).json({ message: "Plant not found." });
+    res.json({ message: "Plant removed." });
   } catch (error) {
     next(error);
   }
